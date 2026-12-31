@@ -155,7 +155,7 @@ biome.json, playwright.config.ts, promptfooconfig.yaml
                                 and report.md, the self-check readout. Maintainer-facing,
                                 unlike docs/security-report.md. report.md is generated
 .runwai/social-preview/      The card GitHub unfurls for this repository. runwAI's own
-                                branding, so it is not the adopter's — and its six npm
+                                branding, so it is not the adopter's — and its five npm
                                 packages leave their bill of materials with the directory
 ```
 

@@ -14,17 +14,23 @@ which keeps the trusted surface to one registry and the pins reviewable in one p
 
 | Tool | Version | Class | Controls |
 | :--- | :--- | :--- | :--- |
-| trivy | 0.72.0 | sca, container-scan | RWA-0031, 0051 |
-| syft | 1.50.0 | sbom | RWA-0031, 0032 |
-| semgrep | 1.171.0 | sast | RWA-0002, 0003, 0011, 0012, 0020–0026, 0041, 0060, 0061, 0073, 0074 |
-| checkov | 3.3.8 | iac-scan, config-scan | RWA-0005, 0011, 0040, 0041, 0042, 0061 |
+| trivy | 0.77.0 | sca, container-scan | RWA-0031, 0051 |
+| syft | 1.58.0 | sbom | RWA-0031, 0032 |
+| semgrep | 1.190.0 | sast | RWA-0002, 0003, 0011, 0012, 0020–0026, 0041, 0060, 0061, 0073, 0074 |
+| checkov | 3.4.20 | iac-scan, config-scan | RWA-0005, 0011, 0040, 0041, 0042, 0061 |
 | detect-secrets | 1.5.0 | secret-scan | RWA-0002, 0010, 0071 |
 | bandit | 1.9.4 | sast | RWA-0003, 0012, 0060 |
-| cyclonedx-bom | 7.3.1 | sbom, cbom | RWA-0003, 0032, 0033, 0034, 0062 |
-| sslyze | 6.3.1 | tls-scan | RWA-0041 |
-| schemathesis | 4.24.2 | schema-test, dast | RWA-0072 |
-| presidio-analyzer | 2.2.364 | pii-filter | RWA-0071 |
-| garak | 0.15.1 | ai-fuzz | RWA-0070 |
+| cyclonedx-bom | 9.0.2 | sbom, cbom | RWA-0003, 0032, 0033, 0034, 0062 |
+| sslyze | 7.1.0 | tls-scan | RWA-0041 |
+| schemathesis | 4.36.5 | schema-test, dast | RWA-0072 |
+| presidio-analyzer | 2.2.366 | pii-filter | RWA-0071 |
+| garak | 0.18.0 | ai-fuzz | RWA-0070 |
+
+### pre-commit is held at 4.6.2
+
+4.7.0 requires Python 3.11, and `make setup` builds `.venv/` from whatever `python3` the
+machine has — 3.10 on Ubuntu 22.04, where the first command of the first session would
+fail. 4.7.0 changes only `language: node` hooks, which this repository has none of.
 
 ### Secret scanning is detect-secrets alone
 
@@ -59,8 +65,8 @@ every non-PyPI pin gets, and for the same reason.
 
 | Claim | How it was checked |
 | :--- | :--- |
-| trivy `0.72.0`, syft `1.50.0` | Highest semver tag in `git ls-remote --tags --refs` on each upstream, sorted numerically rather than lexically |
-| The releases are real | A tag is not a release. Each platform asset was requested and returned `200`: `trivy_0.72.0_Linux-64bit.tar.gz` and `syft_1.50.0_linux_amd64.tar.gz`, plus the ARM64 pair |
+| trivy `0.77.0`, syft `1.58.0` | Highest semver tag in `git ls-remote --tags --refs` on each upstream, sorted numerically rather than lexically |
+| The releases are real | A tag is not a release. Each platform asset was requested and returned `200`: `trivy_0.77.0_Linux-64bit.tar.gz` and `syft_1.58.0_linux_amd64.tar.gz`, plus the ARM64 pair |
 | The assets are pinned by content | SHA-256 for all four assets read from each release's own `checksums.txt`, recorded in the `Makefile`, and verified against the downloaded archives. A tag can be moved to point at new assets; a checksum cannot |
 | Licence `Apache-2.0` | Read from `LICENSE` in each upstream tree at the pinned tag — not from the README, and not from memory |
 
@@ -101,8 +107,8 @@ record now that the backlog item holding it has been closed and removed under th
 
 ## GitHub Actions pins
 
-The workflows use `actions/checkout@v4`, `actions/setup-python@v5` and
-`actions/upload-artifact@v4` — first-party actions at stable major tags. Pinning
+The workflows use `actions/checkout@v7`, `actions/setup-python@v7` and
+`actions/upload-artifact@v7` — first-party actions at stable major tags. Pinning
 actions to a commit SHA is stricter and worth doing if runwAI is used in an
 environment where the ISM's cyber supply chain controls (ISM-1568, ISM-1787) are being
 assessed against the pipeline itself.

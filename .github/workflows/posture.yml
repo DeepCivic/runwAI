@@ -35,13 +35,13 @@ jobs:
     name: ISM posture report
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Install pinned tooling
-        run: pip install pyyaml==6.0.3 semgrep==1.171.0
+        run: pip install pyyaml==6.0.5 semgrep==1.190.0
 
       # The report is built from the index, so a stale index would silently produce a stale
       # posture. Regenerating rather than checking keeps this job independent of whether
@@ -55,7 +55,7 @@ jobs:
       - name: Scan (advisory)
         run: |
           set -uo pipefail
-          semgrep scan --json --output semgrep.json --metrics=off --quiet \
+          semgrep scan --json --output semgrep.json --metrics=off --disable-version-check --quiet \
             --config controls/rules/injection.yaml \
             --config controls/rules/deserialisation.yaml \
             --config controls/rules/path-traversal.yaml \
@@ -98,7 +98,7 @@ jobs:
         run: cat docs/security-report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-report
           path: |
@@ -131,7 +131,7 @@ jobs:
     name: Environment parity
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Its own job, unlike the audit, because it needs nothing installed — bash and
       # coreutils only — and because what it reports on is the environment rather than the
@@ -149,13 +149,13 @@ jobs:
     name: runwAI self-check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Install pinned tooling
-        run: pip install pyyaml==6.0.3 jsonschema==4.26.0
+        run: pip install pyyaml==6.0.5 jsonschema==4.26.0
 
       # Structure, determinism invariant, tool pinning, implementation provenance.
       - name: Validate the control registry
@@ -187,13 +187,13 @@ jobs:
     name: Verification receipts
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Install the pinned scanners
-        run: pip install semgrep==1.171.0 detect-secrets==1.5.0
+        run: pip install semgrep==1.190.0 detect-secrets==1.5.0
 
       # Proves the checks catch what they claim: every rule against its committed
       # fixtures in both directions, twice (identical verdicts required), the fixture
@@ -215,13 +215,13 @@ jobs:
     name: Ruleset tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Install semgrep
-        run: pip install semgrep==1.171.0
+        run: pip install semgrep==1.190.0
 
       # Asserts each rule fires on the bad case AND stays quiet on the safe one.
       # The negative assertions are the point: a rule that cannot tell them apart
@@ -241,8 +241,8 @@ jobs:
     name: "Bandit over the Python we ship"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -271,8 +271,8 @@ jobs:
     # That leg of RWA-0010 is unmapped, and the registry note for RWA-0010 states it plainly
     # rather than leaving an empty result to read as a clean one.
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 

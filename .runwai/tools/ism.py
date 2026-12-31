@@ -42,7 +42,7 @@ from pathlib import Path
 try:
     import yaml
 except ImportError:  # pragma: no cover
-    print("FATAL: PyYAML required. pip install pyyaml==6.0.3", file=sys.stderr)
+    print("FATAL: PyYAML required. pip install pyyaml==6.0.5", file=sys.stderr)
     raise SystemExit(2)
 
 

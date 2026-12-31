@@ -9,7 +9,7 @@
 #
 # Install:  make setup && make hook
 #
-# `make setup` installs pre-commit==4.6.1 into .venv/ rather than into the machine's
+# `make setup` installs pre-commit==4.6.2 into .venv/ rather than into the machine's
 # Python. Installing it globally fails on the Linux images most adopters run — see the
 # comment above `VENV` in the Makefile — and the failure lands on the first command of
 # the first session, where it is least interpretable.
@@ -39,15 +39,19 @@ repos:
       # --error is what makes this a gate. Without it semgrep reports findings and
       # exits zero, which is the most common way a scanner ends up installed but
       # not enforcing anything.
+      #
+      # --disable-version-check because --metrics=off does not cover it: without the flag
+      # every run contacts semgrep.dev, which a check may not do, and behind a proxy that
+      # refuses that host the commit stalls for over a minute before the scan returns.
       - id: runwai-semgrep
         name: "RWA-0020/0021/0022/0027 SAST (ISM-1240, ISM-1276, ISM-2058, ISM-2016)"
         entry: >-
-          semgrep scan --error --metrics=off --quiet
+          semgrep scan --error --metrics=off --disable-version-check --quiet
           --config controls/rules/injection.yaml
           --config controls/rules/deserialisation.yaml
           --config controls/rules/path-traversal.yaml
         language: python
-        additional_dependencies: ["semgrep==1.171.0"]
+        additional_dependencies: ["semgrep==1.190.0"]
         types_or: [python, javascript, ts]
         # The selftest fixtures contain deliberate vulnerabilities so the rules can
         # be asserted in both directions. Scanning them would fail every commit.
@@ -58,7 +62,7 @@ repos:
         name: "runwAI registry self-check"
         entry: python3 .runwai/tools/validate_registry.py
         language: python
-        additional_dependencies: ["pyyaml==6.0.3", "jsonschema==4.26.0"]
+        additional_dependencies: ["pyyaml==6.0.5", "jsonschema==4.26.0"]
         pass_filenames: false
         files: ^(controls/|\.runwai/tools/)
 
@@ -66,7 +70,7 @@ repos:
         name: "ISM claim and wording verification"
         entry: python3 .runwai/tools/ism.py verify
         language: python
-        additional_dependencies: ["pyyaml==6.0.3"]
+        additional_dependencies: ["pyyaml==6.0.5"]
         pass_filenames: false
         files: ^controls/
 
@@ -77,7 +81,7 @@ repos:
         name: "ISM semantic index is current"
         entry: python3 .runwai/tools/ism.py index --check
         language: python
-        additional_dependencies: ["pyyaml==6.0.3"]
+        additional_dependencies: ["pyyaml==6.0.5"]
         pass_filenames: false
         files: ^controls/
 
@@ -119,6 +123,6 @@ repos:
         name: "Generated report is current"
         entry: python3 .runwai/tools/report.py --check
         language: python
-        additional_dependencies: ["pyyaml==6.0.3", "jsonschema==4.26.0"]
+        additional_dependencies: ["pyyaml==6.0.5", "jsonschema==4.26.0"]
         pass_filenames: false
         files: ^(controls/|agents/|docs/|\.runwai/)

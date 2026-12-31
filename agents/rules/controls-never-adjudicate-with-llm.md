@@ -31,7 +31,7 @@ tools:
 tools:
   - name: semgrep
     class: sast
-    version: "1.171.0"
+    version: "1.190.0"
     verified_version: true
 ```
 

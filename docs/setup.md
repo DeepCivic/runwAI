@@ -32,7 +32,7 @@ to a security baseline?" and it blocks nothing, so it is safe to ignore until yo
 | RWA-0003, RWA-0020, RWA-0021 | `controls/rules/injection.yaml` | SQL, shell and HTML sink injection |
 | RWA-0022, RWA-0074 | `controls/rules/deserialisation.yaml` | pickle, marshal, unsafe YAML, `eval`, pickled model loading |
 | RWA-0027 | `controls/rules/path-traversal.yaml` | File paths built by interpolation, and joined paths opened without canonicalisation |
-| RWA-0031, RWA-0032 | `trivy` 0.72.0 and `syft` 1.50.0, pinned, in CI and on `make audit` — **off by default locally** | Known vulnerabilities in third-party packages, and the bill of materials at `docs/dependencies.md` |
+| RWA-0031, RWA-0032 | `trivy` 0.77.0 and `syft` 1.58.0, pinned, in CI and on `make audit` — **off by default locally** | Known vulnerabilities in third-party packages, and the bill of materials at `docs/dependencies.md` |
 
 Fourteen rules and one dependency audit. That is the whole of it, and it is deliberate — a
 first release defends a small surface honestly rather than a large one badly. Every other

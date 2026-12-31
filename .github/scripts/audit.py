@@ -53,6 +53,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -99,9 +100,12 @@ SEVERITY_ORDER = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3, "UNKNOWN": 4}
 
 
 def run(cmd: list[str], cwd: Path, timeout: int = 900) -> tuple[int, str]:
+    # syft looks for a newer release on every scan and offers no flag to stop it, only
+    # this variable. An audit documented as offline has to actually be offline.
+    env = {**os.environ, "SYFT_CHECK_FOR_APP_UPDATE": "false"}
     try:
         proc = subprocess.run(  # nosec B603 - fixed argv, no shell, no user input
-            cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout
+            cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env
         )
     except FileNotFoundError:
         return -1, ""
@@ -145,8 +149,8 @@ def tool_version(name: str, root: Path) -> str:
     if code != 0:
         return "unknown"
     first = next((ln.strip() for ln in out.splitlines() if ln.strip()), "unknown")
-    # trivy prints "Version: 0.72.0"; syft prints "syft 1.50.0". Reduce both to the
-    # number, so the report reads "syft 1.50.0" rather than "syft syft 1.50.0".
+    # trivy prints "Version: 0.77.0"; syft prints "syft 1.58.0". Reduce both to the
+    # number, so the report reads "syft 1.58.0" rather than "syft syft 1.58.0".
     if first.startswith("Version:"):
         return first.split(":", 1)[1].strip()
     return first[len(name):].strip() if first.startswith(name) else first
@@ -162,6 +166,8 @@ def scan(root: Path, cache: Path) -> tuple[list[dict], list[str]]:
         "trivy", "fs",
         "--skip-db-update",      # the database is an input, never refreshed mid-run
         "--offline-scan",        # no API calls to resolve dependencies either
+        "--skip-version-check",  # neither flag above covers trivy's own update notice,
+        "--disable-telemetry",   # which contacts check.trivy.dev on every scan
         "--scanners", "vuln",    # CVEs only: secrets are RWA-0010's job, and misconfig
                                  # would duplicate what checkov is mapped to
         "--format", "json",

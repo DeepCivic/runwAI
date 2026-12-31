@@ -100,7 +100,7 @@ controls:
     mapping_fidelity: supporting
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -140,7 +140,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -150,7 +150,7 @@ controls:
         install: pypi
         verified_version: true
       - name: cyclonedx-bom
-        version: "7.3.1"
+        version: "9.0.2"
         class: sbom
         install: pypi
         verified_version: true
@@ -216,7 +216,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: checkov
-        version: "3.3.8"
+        version: "3.4.20"
         class: iac-scan
         install: pypi
         verified_version: true
@@ -286,12 +286,12 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: checkov
-        version: "3.3.8"
+        version: "3.4.20"
         class: config-scan
         install: pypi
         verified_version: true
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -316,7 +316,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -357,7 +357,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -395,7 +395,7 @@ controls:
     mapping_fidelity: direct
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -429,7 +429,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -461,7 +461,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -524,7 +524,7 @@ controls:
     mapping_fidelity: supporting
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -553,7 +553,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -578,7 +578,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -672,12 +672,12 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: trivy
-        version: "0.72.0"
+        version: "0.77.0"
         class: sca
         install: github-release
         verified_version: true
       - name: syft
-        version: "1.50.0"
+        version: "1.58.0"
         class: sbom
         install: github-release
         verified_version: true
@@ -739,12 +739,12 @@ controls:
     mapping_fidelity: direct
     tools:
       - name: syft
-        version: "1.50.0"
+        version: "1.58.0"
         class: sbom
         install: github-release
         verified_version: true
       - name: cyclonedx-bom
-        version: "7.3.1"
+        version: "9.0.2"
         class: sbom
         install: pypi
         verified_version: true
@@ -791,7 +791,7 @@ controls:
     mapping_fidelity: supporting
     tools:
       - name: cyclonedx-bom
-        version: "7.3.1"
+        version: "9.0.2"
         class: cbom
         install: pypi
         verified_version: true
@@ -820,7 +820,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: cyclonedx-bom
-        version: "7.3.1"
+        version: "9.0.2"
         class: cbom
         install: pypi
         verified_version: true
@@ -895,7 +895,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: checkov
-        version: "3.3.8"
+        version: "3.4.20"
         class: iac-scan
         install: pypi
         verified_version: true
@@ -929,12 +929,12 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: checkov
-        version: "3.3.8"
+        version: "3.4.20"
         class: iac-scan
         install: pypi
         verified_version: true
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -969,7 +969,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: checkov
-        version: "3.3.8"
+        version: "3.4.20"
         class: iac-scan
         install: pypi
         verified_version: true
@@ -1036,7 +1036,7 @@ controls:
     mapping_fidelity: direct
     tools:
       - name: trivy
-        version: "0.72.0"
+        version: "0.77.0"
         class: container-scan
         install: github-release
         verified_version: true
@@ -1081,7 +1081,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -1118,12 +1118,12 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: checkov
-        version: "3.3.8"
+        version: "3.4.20"
         class: iac-scan
         install: pypi
         verified_version: true
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -1148,7 +1148,7 @@ controls:
     mapping_fidelity: supporting
     tools:
       - name: cyclonedx-bom
-        version: "7.3.1"
+        version: "9.0.2"
         class: cbom
         install: pypi
         verified_version: true
@@ -1189,7 +1189,7 @@ controls:
     mapping_fidelity: supporting
     tools:
       - name: garak
-        version: "0.15.1"
+        version: "0.18.0"
         class: ai-fuzz
         install: pypi
         verified_version: true
@@ -1226,7 +1226,7 @@ controls:
       need; nothing implements it yet.
     tools:
       - name: presidio-analyzer
-        version: "2.2.364"
+        version: "2.2.366"
         class: pii-filter
         install: pypi
         verified_version: true
@@ -1256,7 +1256,7 @@ controls:
     mapping_fidelity: direct
     tools:
       - name: schemathesis
-        version: "4.24.2"
+        version: "4.36.5"
         class: schema-test
         install: pypi
         verified_version: true
@@ -1285,7 +1285,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true
@@ -1317,7 +1317,7 @@ controls:
     mapping_fidelity: partial
     tools:
       - name: semgrep
-        version: "1.171.0"
+        version: "1.190.0"
         class: sast
         install: pypi
         verified_version: true

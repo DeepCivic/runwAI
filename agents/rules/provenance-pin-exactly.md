@@ -32,7 +32,7 @@ unverified control ID: it looks like diligence and it is not.
 ```yaml
 - name: semgrep
   install: pypi
-  version: "1.171.0"
+  version: "1.190.0"
   verified_version: true
 
 - name: cosign
