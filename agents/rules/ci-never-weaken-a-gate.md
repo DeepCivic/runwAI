@@ -35,7 +35,7 @@ red build is a working check.
 
 ```yaml
 - name: Semgrep
-  run: semgrep scan --error --metrics=off --config ... .
+  run: semgrep scan --error --metrics=off --disable-version-check --config ... .
 ```
 
 ...and if a specific finding is a genuine false positive, suppress *that finding* at the

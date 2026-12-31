@@ -1,6 +1,6 @@
 # Security report
 
-_Generated 2026-07-29 14:52 UTC by `.github/scripts/security_report.py`. Do not edit by hand._
+_Generated 2026-12-31 04:28 UTC by `.github/scripts/security_report.py`. Do not edit by hand._
 
 **This is not a compliance claim, and must not be shown to an assessor as one.** It records which automated checks ran over this repository and what they found. The ISM governs a whole system — the people who run it, where it is hosted, who is allowed near it. A repository is a small part of that.
 
@@ -26,11 +26,13 @@ Scanned: not recorded
 
 ## Dependency posture
 
-No known vulnerabilities in 1 audited ecosystem (node), across 10 packages. That means no advisory was recorded against these versions in the database snapshot named below — not that the packages are safe.
+No known vulnerabilities in 1 audited ecosystem (node), across 8 packages. That means no advisory was recorded against these versions in the database snapshot named below — not that the packages are safe.
 
 **Not applicable:** dotnet, go, java, php, python, ruby, rust. No manifest for these was found, so they were not scanned and are not a pass.
 
-Scanned with trivy 0.72.0 against a vulnerability database snapshot of 2026-07-29T13:35:00.267410209Z. The database is a pinned input rather than a live service, so the same lockfiles and the same snapshot always yield this same verdict — and when a verdict changes, the snapshot date says whether the code or the advisories moved. The bill of materials is `docs/dependencies.md`.
+Scanned with trivy 0.77.0 against a vulnerability database snapshot of 2026-12-31T01:11:15.678061845Z. The database is a pinned input rather than a live service, so the same lockfiles and the same snapshot always yield this same verdict — and when a verdict changes, the snapshot date says whether the code or the advisories moved.
+
+The bill of materials is `docs/dependencies.md`: 8 packages, produced by syft, which needs neither the database nor the network. It is generated independently of the scan above, so it is present even when the scan could not run — an inventory of what is here, not a claim about it.
 
 **A dependency audit reports and blocks nothing.** It is not on the commit hook: a CVE published overnight is not a reason a commit cannot be saved.
 

@@ -4,7 +4,7 @@
  * This ships live, in the place Playwright looks for it. Nothing copies it anywhere: point
  * `testDir` at your tests and edit it in place. Pin the exact version:
  *
- *     npm install --save-dev @playwright/test@1.62.0     // Apache-2.0
+ *     npm install --save-dev @playwright/test@1.66.1     // Apache-2.0
  *
  * runwAI itself is Python, YAML and Markdown and has no `e2e/` directory, so no gate here
  * runs this. It is exercised structurally — `.runwai/tools/validate_helpers.py` checks that the

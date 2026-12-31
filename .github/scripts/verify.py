@@ -179,7 +179,9 @@ def main() -> int:
         )
         out += ["Rule receipts:", "  COULD NOT RUN  semgrep is not installed", ""]
     else:
-        version = run(["semgrep", "--version"], root)[1].strip().splitlines()[-1]
+        # Even --version contacts semgrep.dev unless told not to, and stalls for over a
+        # minute where that host is blocked. `--test` makes no such call.
+        version = run(["semgrep", "--version", "--disable-version-check"], root)[1].strip().splitlines()[-1]
         first_code, first_summary = semgrep_suite(root)
         second_code, second_summary = semgrep_suite(root)
         suite_ok = first_code == 0

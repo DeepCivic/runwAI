@@ -8,7 +8,7 @@ review.
 ## Before you start
 
 ```bash
-pip install pre-commit==4.6.1
+pip install pre-commit==4.6.2
 pre-commit install
 ```
 

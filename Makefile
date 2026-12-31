@@ -73,8 +73,8 @@ CHECK_MODE ?= default
 # whatever the release assets are today; the checksum is what makes the install
 # reproducible. Both are Apache-2.0, read from LICENSE in each upstream tree at the tag
 # below. Change these and you are changing a control's tooling — see MAINTAINERS.md.
-TRIVY_VERSION ?= 0.72.0
-SYFT_VERSION ?= 1.50.0
+TRIVY_VERSION ?= 0.77.0
+SYFT_VERSION ?= 1.58.0
 #
 # The four allowlist pragmas below are the one place in this repository where a secret
 # scanner is told to stand down, so the reason is here rather than implied: these are
@@ -85,10 +85,10 @@ SYFT_VERSION ?= 1.50.0
 # Make ends a variable's value at the '#', but keeps the space before it, so each value
 # below carries a trailing space. `$(strip ...)` at the use site removes it — sha256sum
 # tolerates the extra space today and there is no reason to depend on that.
-TRIVY_SHA256_amd64 ?= bbb64b9695866ce4a7a8f5c9592002c5961cab378577fa3f8a040df362b9b2ea # pragma: allowlist secret
-TRIVY_SHA256_arm64 ?= 2ca2c023109c2db6b2b77366b6717291452d4531167377d95c79547f0c8e3467 # pragma: allowlist secret
-SYFT_SHA256_amd64 ?= bf7b29ff57f06da30918266a0e1c2885a8f99784798d1bdb1628886aa015d788 # pragma: allowlist secret
-SYFT_SHA256_arm64 ?= 887c57cbcc2d0e8c5c110a4571a3fc7150058b24d74f993ee4663516e5c8ce86 # pragma: allowlist secret
+TRIVY_SHA256_amd64 ?= c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 # pragma: allowlist secret
+TRIVY_SHA256_arm64 ?= fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595 # pragma: allowlist secret
+SYFT_SHA256_amd64 ?= 8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8 # pragma: allowlist secret
+SYFT_SHA256_arm64 ?= 3d9c44f7ce58599d3bd81461dfec1db79d0df5590485376831b079896448b1e2 # pragma: allowlist secret
 
 .PHONY: first-session setup hook check verify report audit doctor \
         setup-audit-tools setup-audit-dbs
@@ -136,7 +136,7 @@ setup: ## Install the pinned toolchain into .venv/ (the one step that needs the 
 	  }; \
 	fi; \
 	"$(VENV)/bin/python" -m pip install \
-	  pre-commit==4.6.1 semgrep==1.171.0 detect-secrets==1.5.0 pyyaml==6.0.3
+	  pre-commit==4.6.2 semgrep==1.190.0 detect-secrets==1.5.0 pyyaml==6.0.5
 	@echo ""
 	@echo "Toolchain installed in $(VENV)/. Every make target finds it without being told."
 	@echo "To run the commands in agents/running-the-checks.md by hand, put it on PATH once:"

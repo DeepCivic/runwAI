@@ -5,7 +5,7 @@ repository is unfurled in Slack, on X, or in a chat window.
 
 **This is runwAI's own branding, which is why it lives under `.runwai/`.** A project built
 from this template is not called runwAI and does not want this card; the directory goes
-when `.runwai/` goes, and takes six npm packages out of the adopter's bill of materials
+when `.runwai/` goes, and takes five npm packages out of the adopter's bill of materials
 with it. If you want a card of your own, this is a working example to copy, not a file to
 edit in place.
 

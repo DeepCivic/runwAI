@@ -28,7 +28,7 @@ from pathlib import Path
 try:
     import yaml
 except ImportError:  # pragma: no cover
-    print("FATAL: PyYAML is required. pip install pyyaml==6.0.3", file=sys.stderr)
+    print("FATAL: PyYAML is required. pip install pyyaml==6.0.5", file=sys.stderr)
     raise SystemExit(2)
 
 # A tool class that adjudicates by asking a model is never acceptable as

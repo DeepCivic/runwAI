@@ -9,7 +9,7 @@ tags: reference, setup
 **Impact: LOW**
 
 ```bash
-pip install pre-commit==4.6.1
+pip install pre-commit==4.6.2
 pre-commit install
 ```
 
@@ -21,7 +21,7 @@ list, so a path that moves is corrected in one place.
 pre-commit run --all-files
 ```
 
-The self-checks need `pyyaml==6.0.3` and `jsonschema==4.26.0`, and they live in
+The self-checks need `pyyaml==6.0.5` and `jsonschema==4.26.0`, and they live in
 `.runwai/tools/`. They are deliberately offline: no network, no clock dependence, no
 model. Same tree in, same verdict out.
 

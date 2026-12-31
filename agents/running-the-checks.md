@@ -76,7 +76,7 @@ the installed commit hook until `make setup && make hook` runs again, and the `m
 targets still work with no venv present, which is how CI runs them with its pins installed
 globally.
 
-The self-checks additionally need `pyyaml==6.0.3` and `jsonschema==4.26.0`; `pre-commit`
+The self-checks additionally need `pyyaml==6.0.5` and `jsonschema==4.26.0`; `pre-commit`
 installs both into its own hook environments, so the hook needs nothing extra.
 
 The adopter-facing steps are also `Makefile` targets — `make first-session`, or `setup`,
@@ -145,7 +145,7 @@ semgrep --test --config controls/rules controls/tests
 Scan the whole tree the way the pre-commit hook scans your staged files:
 
 ```bash
-semgrep scan --error --metrics=off \
+semgrep scan --error --metrics=off --disable-version-check \
   --config controls/rules/injection.yaml \
   --config controls/rules/deserialisation.yaml \
   --config controls/rules/path-traversal.yaml \
@@ -153,7 +153,9 @@ semgrep scan --error --metrics=off \
 ```
 
 `--error` is what turns findings into a non-zero exit. Without it semgrep reports and exits
-zero, which is the most common way a scanner ends up installed but enforcing nothing. The
+zero, which is the most common way a scanner ends up installed but enforcing nothing.
+`--disable-version-check` is what keeps the scan offline: `--metrics=off` alone still lets
+semgrep contact `semgrep.dev` for a newer release, and stalls where that host is blocked. The
 `posture` workflow deliberately runs the same rulesets *without* `--error`, capturing the
 findings to JSON for the report instead.
 
@@ -219,9 +221,9 @@ ambient service, which is what makes the verdict reproducible: refresh it and yo
 changed verdict came from the advisories, not the code.
 
 ```bash
-make setup-audit-tools       # trivy 0.72.0 and syft 1.50.0, checksum-verified
+make setup-audit-tools       # trivy 0.77.0 and syft 1.58.0, checksum-verified
 make setup-audit-dbs         # the vulnerability database, once (~1 GB in .audit-cache/)
-make audit                   # offline from here: --skip-db-update --offline-scan
+make audit                   # offline from here, update checks and telemetry included
 ```
 
 `setup-audit-tools` installs into `.audit-cache/bin/`, and every `make` target puts that
