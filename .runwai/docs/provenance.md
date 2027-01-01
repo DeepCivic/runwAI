@@ -34,7 +34,9 @@ Three levels of derivation are distinguished, because they carry different oblig
 
 ## Sources
 
-All ten were resolved on 2026-07-25 (the OWASP row was re-resolved to its successor repository on 2026-10-25) by `git ls-remote` and a blob-filtered sparse clone.
+Ten sources in eleven rows: the OWASP source has two, because its superseded repository is
+kept beside its successor. All were resolved by `git ls-remote` and a blob-filtered sparse
+clone, on 2026-07-25, except the successor row, which was resolved on 2026-10-25.
 Licences were read from each upstream tree, not assumed.
 
 | repo | commit | license | derivation | what we took |

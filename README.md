@@ -184,7 +184,8 @@ says what actually runs here and what to do about it, and keeps the ISM detail b
 you ask for it.
 
 **A green report is not compliance.** It means the code you wrote did not trip a set of
-automated checks. Nobody should tell an assessor otherwise.
+automated checks. 36 of 1101 controls are mapped, most of them only partially, and nobody
+should tell an assessor otherwise.
 
 ## What this does not require
 
